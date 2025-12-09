@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Online Registration</h1>
+    <p>Fill the form and click Submit — the data will be displayed after successful submission.</p>
+  </header>
+
+  <main>
+    <form id="regForm" action="submit.php" method="post" novalidate>
+      <fieldset>
+        <legend>Personal Details</legend>
+
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="phone">Phone *</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9+\-\s]{6,20}" required />
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" />
+
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">-- Select --</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Education & Skills</legend>
+
+        <label for="qualification">Highest Qualification</label>
+        <input type="text" id="qualification" name="qualification" />
+
+        <label for="skills">Skills (comma separated)</label>
+        <input type="text" id="skills" name="skills" />
+      </fieldset>
+
+      <fieldset>
+        <legend>Other</legend>
+
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3"></textarea>
+
+        <label for="consent">
+          <input type="checkbox" id="consent" name="consent" />
+          I confirm the information provided is correct.
+        </label>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" id="submitBtn">Submit</button>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
+
+      <div id="form-message" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Registration App</p>
+  </footer>
+</body>
+</html>
